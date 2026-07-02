@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanvasPro AI - Business Model Canvas Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .bmc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+        .bmc-block { border: 2px solid #e2e8f0; border-radius: 12px; padding: 16px; transition: all 0.3s; min-height: 220px; display: flex; flex-direction: column; }
+        .bmc-block:hover { transform: scale(1.01); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); border-color: #3b82f6; }
+        .nav-tab { transition: all 0.2s; border-bottom: 4px solid transparent; }
+        .nav-tab.active { border-bottom-color: #3b82f6; color: #1e40af; font-weight: 600; }
+        .suggestion-card { animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @media (max-width: 1024px) {
+            .bmc-grid { grid-template-columns: 1fr; }
+            .col-span-2, .col-span-3, .row-span-2 { grid-column: span 1 / span 1 !important; grid-row: span 1 / span 1 !important; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen pb-24">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white p-6 rounded-2xl shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="text-4xl">🌍</div>
+                <div>
+                    <h1 class="text-3xl font-bold text-blue-900">CanvasPro AI</h1>
+                    <p class="text-blue-600 font-medium">Business Model Canvas + Sostenibilidad</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-sm bg-slate-100 p-1.5 rounded-xl w-full md:w-auto">
+                <div onclick="showTab(0)" class="nav-tab cursor-pointer px-4 py-2 rounded-lg active" id="tab-0">Canvas</div>
+                <div onclick="showTab(1)" class="nav-tab cursor-pointer px-4 py-2 rounded-lg" id="tab-1">Sostenibilidad</div>
+                <div onclick="showTab(2)" class="nav-tab cursor-pointer px-4 py-2 rounded-lg" id="tab-2">Sugerencias IA</div>
+                <div onclick="showTab(3)" class="nav-tab cursor-pointer px-4 py-2 rounded-lg" id="tab-3">Recursos & Blogs</div>
+            </div>
+        </div>
+
+        <!-- TAB 0: CANVAS -->
+        <div id="content-0" class="tab-content">
+            <div class="bmc-grid mb-4">
+                <!-- Socios Clave -->
+                <div class="bmc-block bg-white row-span-2">
+                    <div class="flex justify-between items-start w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🌐</span>
+                            <h3 class="font-bold text-slate-800 text-sm">Socios Clave</h3>
+                        </div>
+                        <button onclick="generarSugerencia(7)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                    </div>
+                    <textarea id="socios" class="w-full flex-grow mt-3 p-3 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Quiénes son tus aliados estratégicos?"></textarea>
+                </div>
+
+                <!-- Actividades e Infraestructura -->
+                <div class="flex flex-col gap-3 row-span-2">
+                    <div class="bmc-block bg-white flex-grow min-h-[105px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">⚙️</span>
+                                <h3 class="font-bold text-slate-800 text-sm">Actividades Clave</h3>
+                            </div>
+                            <button onclick="generarSugerencia(6)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                        </div>
+                        <textarea id="actividades" class="w-full flex-grow mt-2 p-2 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Qué acciones esenciales requiere tu negocio?"></textarea>
+                    </div>
+                    <div class="bmc-block bg-white flex-grow min-h-[105px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🔑</span>
+                                <h3 class="font-bold text-slate-800 text-sm">Recursos Clave</h3>
+                            </div>
+                            <button onclick="generarSugerencia(5)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                        </div>
+                        <textarea id="recursos" class="w-full flex-grow mt-2 p-2 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Qué activos humanos, físicos o intelectuales necesitas?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Propuesta de Valor -->
+                <div class="bmc-block bg-white row-span-2">
+                    <div class="flex justify-between items-start w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">💎</span>
+                            <h3 class="font-bold text-slate-800 text-sm">Propuesta de Valor</h3>
+                        </div>
+                        <button onclick="generarSugerencia(1)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                    </div>
+                    <textarea id="propuesta" class="w-full flex-grow mt-3 p-3 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Qué problema resuelves y qué te hace único?"></textarea>
+                </div>
+
+                <!-- Relaciones y Canales -->
+                <div class="flex flex-col gap-3 row-span-2">
+                    <div class="bmc-block bg-white flex-grow min-h-[105px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🤝</span>
+                                <h3 class="font-bold text-slate-800 text-sm">Relaciones con Clientes</h3>
+                            </div>
+                            <button onclick="generarSugerencia(3)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                        </div>
+                        <textarea id="relaciones" class="w-full flex-grow mt-2 p-2 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Cómo interactúas y fidelizas a tu público?"></textarea>
+                    </div>
+                    <div class="bmc-block bg-white flex-grow min-h-[105px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">📢</span>
+                                <h3 class="font-bold text-slate-800 text-sm">Canales</h3>
+                            </div>
+                            <button onclick="generarSugerencia(2)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                        </div>
+                        <textarea id="canales" class="w-full flex-grow mt-2 p-2 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Cómo entregas tu propuesta de valor?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Segmentos de Clientes -->
+                <div class="bmc-block bg-white row-span-2">
+                    <div class="flex justify-between items-start w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">👥</span>
+                            <h3 class="font-bold text-slate-800 text-sm">Segmentos de Clientes</h3>
+                        </div>
+                        <button onclick="generarSugerencia(0)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                    </div>
+                    <textarea id="segmentos" class="w-full flex-grow mt-3 p-3 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Quiénes son tus clientes objetivo y nichos?"></textarea>
+                </div>
+
+                <!-- Estructura de Costos -->
+                <div class="bmc-block bg-white col-span-3 lg:col-span-2 lg:min-h-[150px]">
+                    <div class="flex justify-between items-start w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">📉</span>
+                            <h3 class="font-bold text-slate-800 text-sm">Estructura de Costos</h3>
+                        </div>
+                        <button onclick="generarSugerencia(8)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                    </div>
+                    <textarea id="costos" class="w-full flex-grow mt-3 p-3 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="Costos fijos, variables y principales egresos..."></textarea>
+                </div>
+
+                <!-- Fuentes de Ingresos -->
+                <div class="bmc-block bg-white col-span-2 lg:col-span-3 lg:min-h-[150px]">
+                    <div class="flex justify-between items-start w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">💰</span>
+                            <h3 class="font-bold text-slate-800 text-sm">Fuentes de Ingresos</h3>
+                        </div>
+                        <button onclick="generarSugerencia(4)" class="text-blue-500 hover:text-blue-600 text-xs font-semibold">💡 Sugerir</button>
+                    </div>
+                    <textarea id="ingresos" class="w-full flex-grow mt-3 p-3 text-sm border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="¿Cómo monetizas? (Suscripción, venta directa, etc.)"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <h3 class="font-bold mb-3 flex items-center gap-2 text-slate-800"><span class="text-lg">📝</span> Notas Generales y Métricas</h3>
+                <textarea id="notas" class="w-full h-28 p-4 border border-slate-200 rounded-xl resize-none focus:outline-none focus:border-blue-400" placeholder="Ideas adicionales, riesgos detectados, hipótesis a validar..."></textarea>
+            </div>
+        </div>
+
+        <!-- TAB 1: SOSTENIBILIDAD -->
+        <div id="content-1" class="tab-content hidden">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 md:p-8 shadow-sm">
+                <h2 class="text-3xl font-bold text-emerald-800 mb-6 flex items-center gap-3">
+                    <span>🌱</span> Impacto Ambiental y Sostenibilidad
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-semibold mb-4 text-emerald-700">Evaluación de Impacto de tu Modelo</h3>
+                        <textarea id="impacto-ambiental" class="w-full h-48 p-4 border border-emerald-300 rounded-2xl bg-white shadow-inner focus:outline-none focus:border-emerald-500" placeholder="Describe los materiales, cadena de suministro, desperdicios o huella ecológica de tu negocio..."></textarea>
+                        
+                        <button onclick="analizarSostenibilidad()" 
+                                class="mt-4 px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-medium shadow-md transition-all">
+                            Analizar Sostenibilidad
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold mb-3 text-amber-700 flex items-center gap-2">
+                                <span>⚠️</span> Avisos y Recomendaciones Ecológicas
+                            </h4>
+                            <div id="avisos-sostenibles" class="text-sm text-slate-600">
+                                <p class="italic text-slate-400">Presiona el botón de analizar para generar sugerencias basadas en tu impacto ambiental.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: SUGERENCIAS IA -->
+        <div id="content-2" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-800">🤖 Consultor de IA Integrado</h2>
+                        <p class="text-slate-500">Genera ideas automáticas alineadas con la economía verde para cada sección del canvas.</p>
+                    </div>
+                    <button onclick="generarSugerenciasGlobales()" 
+                            class="px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl text-md font-medium hover:from-blue-700 hover:to-indigo-700 transition shadow-md">
+                        Generar Sugerencias Globales
+                    </button>
+                </div>
+                
+                <div id="sugerencias-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl text-slate-400">
+                        Haz clic en el botón superior para cargar el panel de asistencia inteligente.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: RECURSOS Y BLOGS -->
+        <div id="content-3" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">📚 Biblioteca de Recursos</h2>
+                <p class="text-slate-500 mb-6">Busca marcos conceptuales, guías de economía circular y blogs de emprendimiento.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <input type="text" id="busqueda-blog" placeholder="Ej: triple impacto, startups verdes, marketing..." 
+                           class="flex-grow p-4 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-400 text-md shadow-inner"
+                           onkeyup="if(event.key === 'Enter') buscarRecursos()">
+                    <button onclick="buscarRecursos()" class="px-8 py-4 bg-slate-800 hover:bg-slate-900 text-white font-medium rounded-xl transition">
+                        Buscar
+                    </button>
+                </div>
+                
+                <div id="resultados-recursos" class="space-y-6"></div>
+            </div>
+        </div>
+
+        <!-- Barra inferior de acciones persistentes -->
+        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-6 py-4 rounded-2xl shadow-xl border border-slate-200/50 flex gap-4 z-50">
+            <button onclick="guardarCanvas()" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-xl shadow transition hover:bg-blue-700 flex items-center gap-2">
+                <i class="fas fa-save"></i> Guardar Progreso
+            </button>
+            <button onclick="exportarTodo()" class="px-6 py-3 bg-emerald-600 text-white font-medium rounded-xl shadow transition hover:bg-emerald-700 flex items-center gap-2">
+                <i class="fas fa-file-export"></i> Exportar Datos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 0;
+        const tabs = document.querySelectorAll('.nav-tab');
+        const contents = document.querySelectorAll('.tab-content');
+
+        function showTab(n) {
+            currentTab = n;
+            contents.forEach((c, i) => c.classList.toggle('hidden', i !== n));
+            tabs.forEach((t, i) => t.classList.toggle('active', i === n));
+        }
+
+        function guardarCanvas() {
+            const data = {};
+            ['segmentos','propuesta','canales','relaciones','ingresos','recursos','actividades','socios','costos','notas','impacto-ambiental'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) data[id] = el.value;
+            });
+            localStorage.setItem('canvasProAI', JSON.stringify(data));
+            
+            // Reemplazo del alert nativo invasivo en autoguardado por un log limpio o un aviso visual sutil
+            console.log('Guardado automático ejecutado.');
+        }
+        
+        function clickGuardarManual() {
+            guardarCanvas();
+            alert('✅ Tu Business Model Canvas se ha guardado en el navegador local de forma exitosa.');
+        }
+
+        function cargarCanvas() {
+            const data = localStorage.getItem('canvasProAI');
+            if (!data) return;
+            const parsed = JSON.parse(data);
+            Object.keys(parsed).forEach(key => {
+                const el = document.getElementById(key);
+                if (el) el.value = parsed[key];
+            });
+        }
+
+        const sugerenciasBase = [
+            "Considera segmentos de clientes corporativos con políticas ESG estrictas.",
+            "Diferénciate ofreciendo un esquema de logística inversa (reciclaje de producto post-consumo).",
+            "Utiliza canales puramente optimizados en la nube y servidores con huella de carbono neutra.",
+            "Implementa métricas de fidelidad transparentes que muestren al cliente el CO2 mitigado.",
+            "Explora el Product-as-a-Service (PaaS) para retener la propiedad de los materiales.",
+            "Prioriza proveedores de cercanía certificados localmente para reducir logística.",
+            "Automatiza reportes operativos digitales y elimina el uso de soportes físicos.",
+            "Busca alianzas de co-branding con ONGs o aceleradoras especializadas en impacto.",
+            "Incluye de forma clara tasas de reciclaje y costos de compensación verde en tus salidas financieras."
+        ];
+
+        function generarSugerencia(bloque) {
+            const sugerencia = sugerenciasBase[bloque % sugerenciasBase.length];
+            alert(`💡 Sugerencia IA para este bloque:\n\n"${sugerencia}"`);
+        }
+
+        function generarSugerenciasGlobales() {
+            const container = document.getElementById('sugerencias-container');
+            container.innerHTML = '';
+            
+            sugerenciasBase.forEach((sug, i) => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-card bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-5 rounded-xl flex flex-col justify-between';
+                div.innerHTML = `
+                    <p class="text-slate-700 text-sm leading-relaxed font-medium">"${sug}"</p>
+                    <button onclick="this.parentElement.remove()" class="mt-4 text-xs font-semibold text-red-500 hover:text-red-700 text-left">Ocultar</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function analizarSostenibilidad() {
+            const impacto = document.getElementById('impacto-ambiental').value.trim();
+            const avisosDiv = document.getElementById('avisos-sostenibles');
+            
+            let html = `<div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 space-y-3">`;
+            
+            if (impacto.length < 20) {
+                html = `<div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800">
+                    <p class="font-medium">⚠️ Descripción insuficiente:</p>
+                    <p class="text-xs mt-1">Por favor amplía los detalles sobre el ciclo de vida de tu producto o servicios para recibir una evaluación automatizada congruente.</p>
+                </div>`;
+            } else {
+                html += `
+                    <p class="font-bold flex items-center gap-1">✨ Diagnóstico Estratégico:</p>
+                    <p class="text-xs">✔️ <strong>Recomendación Principal:</strong> Incorpora KPI de Análisis de Ciclo de Vida (ACV) en el bloque de recursos clave.</p>
+                    <p class="text-xs">✔️ <strong>Certificación sugerida:</strong> Evalúa la transición de gobernanza bajo lineamientos de la certificación B Corp o ISO 14001.</p>
+                    <p class="text-xs font-semibold text-emerald-600 mt-2">¡Estructura validada! El enfoque de triple impacto robustece la resiliencia corporativa a largo plazo.</p>
+                `;
+                html += `</div>`;
+            }
+            avisosDiv.innerHTML = html;
+        }
+
+        function buscarRecursos() {
+            const query = document.getElementById('busqueda-blog').value.toLowerCase().trim() || "sostenibilidad";
+            const container = document.getElementById('resultados-recursos');
+            
+            const recursos = [
+                {
+                    titulo: "Cómo integrar sostenibilidad en tu Business Model Canvas",
+                    fuente: "Harvard Business Review",
+                    desc: "Marcos teóricos para adaptar la matriz tradicional de Alexander Osterwalder hacia modelos circulares efectivos."
+                },
+                {
+                    titulo: "10 ejemplos de Canvas sostenibles corporativos",
+                    fuente: "World Economic Forum",
+                    desc: "Análisis técnico de las cadenas operativas de empresas globales con un fuerte enfoque ambiental de base."
+                },
+                {
+                    titulo: "Guía de métricas de impacto ambiental para Startups emergentes",
+                    fuente: "UN Environment Programme",
+                    desc: "Frameworks listos para usar orientados al reporte transparente de ahorro energético y mitigación de desechos."
+                }
+            ];
+            
+            let html = `<h3 class="font-bold text-slate-700 mb-4">Resultados filtrados para: <span class="text-blue-600">"${query}"</span></h3>`;
+            
+            recursos.forEach(r => {
+                html += `
+                    <div class="border border-slate-200 rounded-xl p-5 hover:border-blue-400 bg-slate-50/50 transition">
+                        <h4 class="font-bold text-slate-800">${r.titulo}</h4>
+                        <p class="text-xs font-semibold text-slate-400 mt-1">${r.fuente}</p>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">${r.desc}</p>
+                        <a href="#" onclick="alert('Enlace simulado en el prototipo local.')" class="inline-block mt-3 text-xs font-bold text-blue-600 hover:underline">Acceder al documento de lectura →</a>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function exportarTodo() {
+            guardarCanvas();
+            const data = localStorage.getItem('canvasProAI');
+            
+            // Permite descargar el JSON directamente como archivo para no perder la información externa
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'canvas-pro-ai-export.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        window.onload = () => {
+            cargarCanvas();
+            showTab(0);
+            
+            // Auto-guardado en segundo plano
+            setInterval(guardarCanvas, 30000);
+            console.log('%cCanvasPro AI inicializado con éxito. 🚀', 'color:#3b82f6; font-size:14px; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
